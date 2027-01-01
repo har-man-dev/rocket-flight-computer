@@ -7,6 +7,8 @@ An Arduino-based flight computer that logs real-time altitude and acceleration d
 - ✅ Flight unit soldered on solderable breadboard, confirmed working
 - ✅ Rocket built
 - ✅ Bench test completed and launch/landing detection verified (see Testing & Debugging below)
+- ✅ Moved to a Raspberry Pi Pico on a 320 mAh LiPo battery to cut weight
+- ✅ PCB designed in KiCad (carrier board for the Pico, sensors, and SD module)
 - ⏳ Phase 4: Instrumented flight launch pending larger rocket airframe
 
 ## Features
