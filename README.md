@@ -23,11 +23,11 @@ An Arduino-based flight computer that logs real-time altitude and acceleration d
 - 30 reading base altitude calibration on startup
 
 ## Hardware
-- Arduino Nano ATmega328P
+- Raspberry Pi Pico (originally Arduino Nano ATmega328P)
+- EEMB 320 mAh LiPo battery (originally 9V)
 - BMP388 Barometric Pressure/Altitude Sensor
 - MPU6050 6-Axis Accelerometer and Gyroscope
 - Micro SD Card Module with Logic Level Converter
-- 9V Battery Power
 - Estes Amazon rocket airframe
 
 ## Build Phases
