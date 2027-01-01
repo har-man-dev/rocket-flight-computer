@@ -176,8 +176,64 @@ Press fit header pins were the issue. Soldering fixed it immediately.
 - Potentially through UW rocketry club or independent build next year
 - Begin new project
 
+## September 18, 2026 - Bench Test and Launch Detection Bug
+
+### Completed
+- Ran a hand lift bench test (FLT008.csv) since the electronics were too heavy to fly
+
+### Problem Encountered
+Noise in the first couple of MPU6050 readings after sensor initialization was large enough to falsely trigger launch detection before any real motion
+
+### Solution
+- Added a settling period after MPU initialization
+- Calibrated launch and landing thresholds against a measured resting baseline instead of hardcoded values
+- Verified with a second test (FLT010.csv): system waited for real motion, printed LAUNCHED only on actual motion, and printed LANDED after a sustained ten second rest
+
+## December 20, 2026 - Weight Problem and Switch Plan
+
+### Decision
+- The electronics package (about 90-95 g) is too heavy for the rockets I can fly
+- Designing a PCB alone would barely fix the weight problem, so I ordered lighter parts first
+- Plan: test the lighter build, then make the PCB
+
+## December 22, 2026 - Switched to Raspberry Pi Pico
+
+### Completed
+- Replaced the Arduino Nano with a Raspberry Pi Pico (clone board)
+- Powered from an EEMB 320 mAh 1S LiPo through a Schottky diode into VSYS
+- BMP388, MPU6050, and SD module all working on the Pico on a breadboard
+- Ported the sketch and confirmed logging
+
+### Problem Encountered
+Battery powered shake test on the breadboard failed because the battery cables kept coming loose
+
+### Decision
+- Restart the PCB design now instead of waiting
+- Revision 1: a carrier board with the Pico, sensor boards, and SD module soldered on
+- Revision 2 (later): put the sensor chips directly on the board
+
+## December 31, 2026 - PCB Revision 1 Designed and Ordered
+
+### Completed
+- Designed revision 1 in KiCad: a two layer carrier board, about 24 mm by 125 mm
+- Headers for the SD module, MPU6050, and BMP388, with LiPo power through a connector and Schottky diode into VSYS
+- DRC: 0 unconnected pads, 0 footprint errors, 2 silkscreen warnings at the board edge
+- ERC: only unused-pin and power-flag notes
+- Uploaded the KiCad project, Gerber files, and screenshots to /pcb
+- Ordered 5 prototype boards from PCBWay
+
+### Next Steps
+- Verify header pin order against the physical modules before assembly
+- Check battery connector polarity before first power up
+- Assemble, test, and weigh the board
+- Fly it in a rocket that fits it
+
 ### Project Status
 - Phase 1: Electronics prototyping and testing - COMPLETE
 - Phase 2: Flight unit soldered on solderable breadboard - COMPLETE
-- Phase 3: Rocket build complete, integration pending payload solution - COMPLETE
-- Phase 4: Instrumented launch - PENDING custom rocket build
+- Phase 3: Rocket build complete, too heavy to fly - COMPLETE
+- Phase 4: Moved to Raspberry Pi Pico and LiPo battery to cut weight - COMPLETE
+- Phase 5: PCB designed in KiCad and ordered - COMPLETE
+- Phase 6: Build and test the PCB, then instrumented flight - PENDING
+
+
