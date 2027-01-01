@@ -4,8 +4,8 @@
 #include <Adafruit_BMP3XX.h>
 #include <MPU6050.h>
 
-#define CS_PIN 10
-#define LAUNCH_THRESHOLD 8192
+#define CS_PIN 17
+#define LAUNCH_THRESHOLD 9000
 #define LANDING_TIME 10000
 #define SEA_LEVEL_HPA 1013.25
 
@@ -16,6 +16,7 @@ File dataFile;
 bool launched = false;
 bool landed = false;
 unsigned long landingTimer = 0;
+unsigned long lastFlush = 0;
 float baseAltitude = 0;
 int16_t restAZ = 0;
 #define LANDING_ACCEL_MARGIN 1500
@@ -51,7 +52,21 @@ int16_t smoothAccel(int16_t newVal) {
 
 void setup() {
   Serial.begin(115200);
+
+  // Wait up to 3 seconds for the Serial Monitor, then carry on.
+  // This will not hang when the board runs on a battery with no PC.
+  unsigned long serialStart = millis();
+  while (!Serial && millis() - serialStart < 3000) delay(10);
+
+  // Pico pin setup (Philhower core)
+  Wire.setSDA(4);
+  Wire.setSCL(5);
   Wire.begin();
+
+  SPI.setRX(16);   // MISO
+  SPI.setCS(17);   // CS
+  SPI.setSCK(18);  // CLK
+  SPI.setTX(19);   // MOSI
 
   if (!bmp.begin_I2C()) {
     Serial.println(F("BMP fail"));
@@ -102,6 +117,8 @@ void setup() {
   dataFile = SD.open(filename, FILE_WRITE);
   if (dataFile) {
     dataFile.println(F("Time(ms),Altitude(m),RelativeAlt(m),SmoothedAlt(m),Temp(C),Pressure(hPa),AX,AY,AZ,SmoothedAZ,GX,GY,GZ"));
+    // Force the slow first flush now, on the ground, instead of at launch.
+    dataFile.flush();
   }
 
   Serial.println(F("Warming up sensors..."));
@@ -145,8 +162,9 @@ void loop() {
     static int launchCount = 0;
     if (abs(az) > LAUNCH_THRESHOLD) {
       launchCount++;
-      if (launchCount >= 2) {
+      if (launchCount >= 3) {
         launched = true;
+        lastFlush = millis();  // start the 1 second flush timer at launch, not at boot
         Serial.println(F("LAUNCHED"));
       }
     } else {
@@ -176,7 +194,10 @@ void loop() {
     dataFile.print(gx); dataFile.print(",");
     dataFile.print(gy); dataFile.print(",");
     dataFile.println(gz);
-    dataFile.flush();
+    if (millis() - lastFlush >= 1000) {
+      dataFile.flush();
+      lastFlush = millis();
+    }
   }
 
   if (launched && abs(smoothedAlt) < 5 && abs(az - restAZ) < LANDING_ACCEL_MARGIN) {
@@ -189,6 +210,4 @@ void loop() {
   } else {
     landingTimer = 0;
   }
-
-  delay(100);
 }
