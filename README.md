@@ -1,6 +1,6 @@
 # Rocket Flight Computer
 
-An Arduino-based flight computer that logs real-time altitude and acceleration data during model rocket launches.
+A flight computer built around a Raspberry Pi Pico (originally an Arduino Nano) that logs real-time altitude and acceleration data during model rocket launches.
 
 ## Status
 - ✅ Flight computer electronics complete and tested
@@ -9,7 +9,7 @@ An Arduino-based flight computer that logs real-time altitude and acceleration d
 - ✅ Bench test completed and launch/landing detection verified (see Testing & Debugging below)
 - ✅ Moved to a Raspberry Pi Pico on a 320 mAh LiPo battery to cut weight
 - ✅ PCB designed in KiCad (carrier board for the Pico, sensors, and SD module)
-- ⏳ Phase 4: Instrumented flight launch pending larger rocket airframe
+- ⏳ Phase 6: Build and test the PCB, then instrumented flight (pending a rocket that fits it)
 
 ## Features
 - Real-time altitude logging via BMP388 barometric pressure sensor
@@ -34,7 +34,9 @@ An Arduino-based flight computer that logs real-time altitude and acceleration d
 - ✅ Phase 1: Electronics prototyping and testing
 - ✅ Phase 2: Flight unit soldered on solderable breadboard
 - ✅ Phase 3: Rocket built
-- ⏳ Phase 4: Instrumented launch pending custom payload rocket
+- ✅ Phase 4: Moved to Raspberry Pi Pico and LiPo battery to cut weight
+- ✅ Phase 5: PCB designed in KiCad
+- ⏳ Phase 6: Instrumented launch pending custom payload rocket
 
 ## Build Log
 See [BUILDLOG.md](BUILDLOG.md) for detailed progress notes.
@@ -56,6 +58,6 @@ and printed LANDED after a sustained ten second rest period.
 Both raw flight logs are in [/flight-logs](flight-logs).
 
 ## Goals
-- Flight unit soldered and confirmed working September 2026
-- Instrumented launch pending custom payload rocket build
+- Build and test the PCB and record its weight
+- Fly the unit in a model rocket
 - Document full flight data analysis after first launch
